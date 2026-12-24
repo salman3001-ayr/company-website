@@ -9,36 +9,32 @@ pipeline {
         DOCKERHUB_CREDENTIAL_ID = 'DOCKERHUB_CREDENTIAL_ID'
         GITHUB_REPOSITORY_URL = 'GITHUB_REPOSITORY_URL'
 
-        APP_NAME = 'devops-website'
         IMAGE_TAG = 'latest'
-        CONTAINER_PORT = '9090'
+        CONTAINER_NAME = 'company-website'
     }
 
     stages {
 
         // =====================================
-        // STAGE 1: CHECKOUT SOURCE CODE
+        // BUILD SERVER: CHECKOUT SOURCE CODE
         // =====================================
 
-        stage('Git Checkout') {
+        stage('Checkout Source Code') {
 
             agent {
                 label 'build-server'
             }
 
             steps {
-
-                echo 'Fetching source code from GitHub'
+                echo 'Fetching source code from GitHub...'
 
                 git branch: 'main',
                     url: "${GITHUB_REPOSITORY_URL}"
-
             }
         }
 
-
         // =====================================
-        // STAGE 2: BUILD DOCKER IMAGE
+        // BUILD SERVER: BUILD DOCKER IMAGE
         // =====================================
 
         stage('Build Docker Image') {
@@ -48,22 +44,20 @@ pipeline {
             }
 
             steps {
+                echo 'Building Docker image on build-server...'
 
-                echo 'Building Docker image on build-server'
-
-                sh """
-                    docker build -t ${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}:${IMAGE_TAG} .
-                """
-
+                sh '''
+                    docker build \
+                    -t ${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}:${IMAGE_TAG} .
+                '''
             }
         }
 
-
         // =====================================
-        // STAGE 3: LOGIN TO DOCKER HUB
+        // BUILD SERVER: LOGIN AND PUSH
         // =====================================
 
-        stage('Docker Hub Login') {
+        stage('Push Image to Docker Hub') {
 
             agent {
                 label 'build-server'
@@ -83,40 +77,20 @@ pipeline {
                         set +x
 
                         echo "$DOCKER_PASSWORD" | docker login \
-                            -u "$DOCKER_USER" \
+                            --username "$DOCKER_USER" \
                             --password-stdin
+
+                        docker push \
+                            ${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}:${IMAGE_TAG}
+
+                        docker logout
                     '''
-
                 }
-
             }
         }
 
-
         // =====================================
-        // STAGE 4: PUSH IMAGE TO DOCKER HUB
-        // =====================================
-
-        stage('Push Docker Image') {
-
-            agent {
-                label 'build-server'
-            }
-
-            steps {
-
-                echo 'Pushing Docker image to Docker Hub'
-
-                sh """
-                    docker push ${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}:${IMAGE_TAG}
-                """
-
-            }
-        }
-
-
-        // =====================================
-        // STAGE 5: PULL IMAGE ON DEPLOY SERVER
+        // DEPLOY SERVER: PULL IMAGE
         // =====================================
 
         stage('Pull Docker Image') {
@@ -127,21 +101,37 @@ pipeline {
 
             steps {
 
-                echo 'Pulling Docker image on deployment server'
+                echo 'Pulling latest image on deployment server...'
 
-                sh """
-                    docker pull ${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}:${IMAGE_TAG}
-                """
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: "${DOCKERHUB_CREDENTIAL_ID}",
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASSWORD'
+                    )
+                ]) {
 
+                    sh '''
+                        set +x
+
+                        echo "$DOCKER_PASSWORD" | docker login \
+                            --username "$DOCKER_USER" \
+                            --password-stdin
+
+                        docker pull \
+                            ${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}:${IMAGE_TAG}
+
+                        docker logout
+                    '''
+                }
             }
         }
 
-
         // =====================================
-        // STAGE 6: REMOVE OLD CONTAINER
+        // DEPLOY SERVER: REMOVE OLD CONTAINER
         // =====================================
 
-        stage('Remove Previous Container') {
+        stage('Stop Previous Container') {
 
             agent {
                 label 'deploy-server'
@@ -149,18 +139,18 @@ pipeline {
 
             steps {
 
-                echo 'Removing previous application container'
+                echo 'Stopping previous application container...'
 
-                sh """
-                    docker rm -f ${APP_NAME} || true
-                """
+                sh '''
+                    docker stop ${CONTAINER_NAME} || true
 
+                    docker rm ${CONTAINER_NAME} || true
+                '''
             }
         }
 
-
         // =====================================
-        // STAGE 7: DEPLOY NEW CONTAINER
+        // DEPLOY SERVER: RUN NEW CONTAINER
         // =====================================
 
         stage('Deploy Application') {
@@ -171,22 +161,20 @@ pipeline {
 
             steps {
 
-                echo 'Starting new application container'
+                echo 'Starting new application container...'
 
-                sh """
+                sh '''
                     docker run -d \
-                        --name ${APP_NAME} \
+                        --name ${CONTAINER_NAME} \
                         --restart unless-stopped \
-                        -p ${CONTAINER_PORT}:80 \
+                        -p 9090:80 \
                         ${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}:${IMAGE_TAG}
-                """
-
+                '''
             }
         }
 
-
         // =====================================
-        // STAGE 8: VERIFY DEPLOYMENT
+        // DEPLOY SERVER: VERIFY DEPLOYMENT
         // =====================================
 
         stage('Verify Deployment') {
@@ -197,51 +185,47 @@ pipeline {
 
             steps {
 
-                echo 'Verifying application deployment'
+                echo 'Verifying application deployment...'
 
                 sh '''
-                    for i in $(seq 1 15); do
+                    set -eu
 
-                        if curl -fsS http://localhost:9090/ > /dev/null; then
-                            echo "Application deployed successfully!"
+                    docker ps --filter "name=^/${CONTAINER_NAME}$"
+
+                    for attempt in $(seq 1 15); do
+
+                        if curl -fsS http://localhost:9090/ -o /dev/null; then
+                            echo "SUCCESS: Application is accessible on port 9090"
                             exit 0
                         fi
 
-                        echo "Waiting for application..."
+                        echo "Waiting for application to become available..."
                         sleep 2
 
                     done
 
-                    echo "Application deployment verification failed!"
-                    docker logs devops-website
+                    echo "ERROR: Application deployment verification failed"
+                    docker logs ${CONTAINER_NAME}
                     exit 1
                 '''
-
             }
         }
 
     }
 
-
-    // =====================================
-    // POST BUILD ACTIONS
-    // =====================================
-
     post {
 
         success {
-            echo 'CI/CD Pipeline completed successfully!'
-            echo 'Application URL: http://DEPLOY_SERVER_IP:9090'
+            echo 'Company Landing Page deployed successfully!'
+            echo 'Application URL: http://DEPLOYMENT_SERVER_IP:9090'
         }
 
         failure {
-            echo 'CI/CD Pipeline failed. Please check Jenkins logs.'
+            echo 'Pipeline failed. Check the Jenkins console output.'
         }
 
         always {
-            echo 'Pipeline execution completed.'
+            echo 'Jenkins pipeline execution completed.'
         }
-
     }
-
 }
