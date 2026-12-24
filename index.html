@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern DevOps and Cloud Technology Website">
+    <title>DevOps | Cloud & Automation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar container">
+            <div class="logo">DevOps<span>.</span></div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#contact" class="nav-button">Get Started</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+
+            <div class="hero-text">
+                <p class="tagline">INNOVATE. AUTOMATE. DEPLOY.</p>
+
+                <h1>
+                    Build Faster.<br>
+                    Deploy Smarter.<br>
+                    <span>Scale Better.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Transform your development workflow with modern
+                    DevOps practices, cloud infrastructure, Docker
+                    containers and CI/CD automation.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#services" class="primary-button">
+                        Explore Services
+                    </a>
+
+                    <a href="#about" class="secondary-button">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="code-card">
+                    <div class="code-header">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <p>deployment.yml</p>
+                    </div>
+
+                    <div class="code-content">
+                        <p><span class="purple">pipeline</span> {</p>
+                        <p class="indent">agent any</p>
+                        <p class="indent">stages {</p>
+                        <p class="indent2">stage('Build') {</p>
+                        <p class="indent3">docker build .</p>
+                        <p class="indent2">}</p>
+                        <p class="indent2">stage('Deploy') {</p>
+                        <p class="indent3">docker push</p>
+                        <p class="indent2">}</p>
+                        <p class="indent">}</p>
+                        <p>}</p>
+                        <br>
+                        <p class="success">✓ Deployment Successful</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section-padding" id="services">
+        <div class="container">
+
+            <div class="section-heading">
+                <p class="tagline">WHAT WE DO</p>
+                <h2>Our Core Technologies</h2>
+                <p>
+                    Powerful technologies to simplify development
+                    and accelerate software delivery.
+                </p>
+            </div>
+
+            <div class="service-grid">
+
+                <div class="service-card">
+                    <div class="service-icon">🐳</div>
+                    <h3>Docker</h3>
+                    <p>
+                        Package applications into lightweight,
+                        portable containers for consistent deployment.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Jenkins</h3>
+                    <p>
+                        Automate software builds, testing and
+                        deployment using continuous integration.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">☁️</div>
+                    <h3>Cloud Computing</h3>
+                    <p>
+                        Deploy scalable applications using
+                        modern cloud infrastructure.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3>CI/CD Automation</h3>
+                    <p>
+                        Streamline software delivery through
+                        automated build and deployment pipelines.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section-padding" id="about">
+        <div class="container about-content">
+
+            <div class="about-visual">
+                <div class="about-box">
+                    <div class="about-symbol">⚙️</div>
+                    <h3>Automation First</h3>
+                    <p>Continuous Integration & Deployment</p>
+                </div>
+            </div>
+
+            <div class="about-text">
+                <p class="tagline">ABOUT OUR APPROACH</p>
+                <h2>Modern Development Meets Automation</h2>
+
+                <p>
+                    DevOps brings development and operations together
+                    to improve collaboration, reliability and delivery
+                    speed.
+                </p>
+
+                <p>
+                    By combining Docker, Jenkins and cloud technologies,
+                    applications can be built, packaged and deployed
+                    through repeatable automated workflows.
+                </p>
+
+                <a href="#contact" class="primary-button">
+                    Contact Us
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section class="workflow section-padding">
+        <div class="container">
+
+            <div class="section-heading">
+                <p class="tagline">OUR WORKFLOW</p>
+                <h2>From Code to Deployment</h2>
+            </div>
+
+            <div class="workflow-grid">
+
+                <div class="workflow-item">
+                    <span>01</span>
+                    <h3>Code</h3>
+                    <p>Push source code to GitHub.</p>
+                </div>
+
+                <div class="workflow-item">
+                    <span>02</span>
+                    <h3>Build</h3>
+                    <p>Build the Docker image using Jenkins.</p>
+                </div>
+
+                <div class="workflow-item">
+                    <span>03</span>
+                    <h3>Push</h3>
+                    <p>Upload the image to Docker Hub.</p>
+                </div>
+
+                <div class="workflow-item">
+                    <span>04</span>
+                    <h3>Deploy</h3>
+                    <p>Deploy the container on the deployment server.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section-padding" id="contact">
+        <div class="container contact-content">
+
+            <p class="tagline">LET'S BUILD SOMETHING GREAT</p>
+
+            <h2>Ready to Automate Your Deployment?</h2>
+
+            <p>
+                Start building, deploying and scaling applications
+                with modern DevOps technologies.
+            </p>
+
+            <a href="mailto:info@example.com" class="primary-button">
+                Contact Us
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 DevOps. All Rights Reserved.</p>
+            <p>Built with HTML, CSS, Docker and Jenkins.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
