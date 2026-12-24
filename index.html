@@ -4,23 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Modern DevOps and Cloud Technology Website">
-    <title>DevOps | Cloud & Automation</title>
-
+    <meta name="description" content="Professional business solutions, technology services and digital innovation.">
+    <title>Company Landing Page | Innovate Solutions</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
     <!-- Navigation -->
-    <header>
+    <header class="header">
         <nav class="navbar container">
-            <div class="logo">DevOps<span>.</span></div>
+            <a href="#home" class="logo">Innovate<span>Solutions.</span></a>
 
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#services">Services</a></li>
                 <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why-us">Why Us</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
@@ -28,221 +27,264 @@
         </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container hero-content">
+    <main>
 
-            <div class="hero-text">
-                <p class="tagline">INNOVATE. AUTOMATE. DEPLOY.</p>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="eyebrow">BUILDING A BETTER FUTURE</span>
 
-                <h1>
-                    Build Faster.<br>
-                    Deploy Smarter.<br>
-                    <span>Scale Better.</span>
-                </h1>
+                    <h1>
+                        Innovative Solutions
+                        <span>For Your Business.</span>
+                    </h1>
 
-                <p class="hero-description">
-                    Transform your development workflow with modern
-                    DevOps practices, cloud infrastructure, Docker
-                    containers and CI/CD automation.
-                </p>
+                    <p>
+                        We help businesses grow through innovative technology,
+                        strategic thinking and reliable digital solutions.
+                        Transform your ideas into meaningful results.
+                    </p>
 
-                <div class="hero-buttons">
-                    <a href="#services" class="primary-button">
-                        Explore Services
-                    </a>
-
-                    <a href="#about" class="secondary-button">
-                        Learn More
-                    </a>
-                </div>
-            </div>
-
-            <div class="hero-image">
-                <div class="code-card">
-                    <div class="code-header">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <p>deployment.yml</p>
+                    <div class="hero-buttons">
+                        <a href="#services" class="btn btn-primary">
+                            Explore Services
+                        </a>
+                        <a href="#about" class="btn btn-outline">
+                            Learn More
+                        </a>
                     </div>
+                </div>
 
-                    <div class="code-content">
-                        <p><span class="purple">pipeline</span> {</p>
-                        <p class="indent">agent any</p>
-                        <p class="indent">stages {</p>
-                        <p class="indent2">stage('Build') {</p>
-                        <p class="indent3">docker build .</p>
-                        <p class="indent2">}</p>
-                        <p class="indent2">stage('Deploy') {</p>
-                        <p class="indent3">docker push</p>
-                        <p class="indent2">}</p>
-                        <p class="indent">}</p>
-                        <p>}</p>
-                        <br>
-                        <p class="success">✓ Deployment Successful</p>
+                <div class="hero-card">
+                    <div class="hero-card-content">
+                        <div class="hero-icon">✦</div>
+                        <h3>Innovation Meets Excellence</h3>
+                        <p>
+                            Empowering businesses with smart strategies
+                            and future-ready technology.
+                        </p>
+                        <div class="hero-card-line"></div>
+                        <span>YOUR SUCCESS IS OUR MISSION</span>
                     </div>
                 </div>
             </div>
+        </section>
 
-        </div>
-    </section>
+        <!-- About Section -->
+        <section class="section about" id="about">
+            <div class="container about-grid">
+                <div class="about-visual">
+                    <div class="about-box">
+                        <span class="about-number">01</span>
+                        <h3>Ideas Into Impact</h3>
+                        <p>Creating meaningful business transformation.</p>
+                    </div>
+                </div>
 
-    <!-- Services Section -->
-    <section class="services section-padding" id="services">
-        <div class="container">
+                <div class="about-content">
+                    <span class="section-tag">ABOUT OUR COMPANY</span>
+                    <h2>We Build Solutions That Drive <span>Success</span></h2>
 
-            <div class="section-heading">
-                <p class="tagline">WHAT WE DO</p>
-                <h2>Our Core Technologies</h2>
-                <p>
-                    Powerful technologies to simplify development
-                    and accelerate software delivery.
-                </p>
-            </div>
-
-            <div class="service-grid">
-
-                <div class="service-card">
-                    <div class="service-icon">🐳</div>
-                    <h3>Docker</h3>
                     <p>
-                        Package applications into lightweight,
-                        portable containers for consistent deployment.
+                        Innovate Solutions is a forward-thinking company
+                        committed to helping businesses achieve their goals.
+                        We combine creativity, technology and expertise to
+                        deliver solutions that create lasting value.
+                    </p>
+
+                    <p>
+                        Our team believes in building strong partnerships,
+                        understanding customer needs and delivering
+                        exceptional results through continuous innovation.
+                    </p>
+
+                    <a href="#contact" class="text-link">
+                        Work With Us →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section services" id="services">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">WHAT WE OFFER</span>
+                    <h2>Our Professional Services</h2>
+                    <p>
+                        Comprehensive solutions designed to help
+                        your business move forward.
                     </p>
                 </div>
 
-                <div class="service-card">
-                    <div class="service-icon">🔧</div>
-                    <h3>Jenkins</h3>
+                <div class="services-grid">
+
+                    <article class="service-card">
+                        <div class="service-icon">⌘</div>
+                        <h3>Web Development</h3>
+                        <p>
+                            Modern, responsive and user-friendly websites
+                            that strengthen your online presence and
+                            support business growth.
+                        </p>
+                        <a href="#contact">Learn More →</a>
+                    </article>
+
+                    <article class="service-card featured">
+                        <div class="service-icon">⚙</div>
+                        <h3>Cloud & DevOps</h3>
+                        <p>
+                            Streamline software delivery with cloud
+                            infrastructure, automation and reliable
+                            deployment solutions.
+                        </p>
+                        <a href="#contact">Learn More →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">✧</div>
+                        <h3>Digital Consulting</h3>
+                        <p>
+                            Strategic technology consulting to improve
+                            business operations, efficiency and
+                            digital transformation.
+                        </p>
+                        <a href="#contact">Learn More →</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="section why-us" id="why-us">
+            <div class="container why-grid">
+                <div class="why-content">
+                    <span class="section-tag">WHY CHOOSE US</span>
+                    <h2>Your Growth Is Our <span>Priority</span></h2>
+
                     <p>
-                        Automate software builds, testing and
-                        deployment using continuous integration.
+                        We focus on delivering measurable value through
+                        reliable services, innovative thinking and
+                        customer-focused solutions.
                     </p>
+
+                    <div class="benefit">
+                        <div class="benefit-icon">✓</div>
+                        <div>
+                            <h3>Experienced Professionals</h3>
+                            <p>Skilled experts dedicated to quality and excellence.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit">
+                        <div class="benefit-icon">✓</div>
+                        <div>
+                            <h3>Customer-Focused Approach</h3>
+                            <p>Solutions designed around your business objectives.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit">
+                        <div class="benefit-icon">✓</div>
+                        <div>
+                            <h3>Reliable & Innovative</h3>
+                            <p>Modern approaches that deliver sustainable results.</p>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="service-card">
-                    <div class="service-icon">☁️</div>
-                    <h3>Cloud Computing</h3>
+                <div class="why-visual">
+                    <div class="why-visual-inner">
+                        <span class="large-star">✦</span>
+                        <h3>Driven By Innovation.</h3>
+                        <p>Focused On Your Success.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact" id="contact">
+            <div class="container contact-grid">
+                <div class="contact-content">
+                    <span class="section-tag">GET IN TOUCH</span>
+                    <h2>Let's Build Something <span>Great Together</span></h2>
                     <p>
-                        Deploy scalable applications using
-                        modern cloud infrastructure.
+                        Have a project or business idea?
+                        Contact our team and let's discuss how
+                        we can help you achieve your goals.
                     </p>
+
+                    <div class="contact-detail">
+                        <span>✉</span>
+                        <div>
+                            <strong>Email</strong>
+                            <p>info@innovatesolutions.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span>☎</span>
+                        <div>
+                            <strong>Phone</strong>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span>⌖</span>
+                        <div>
+                            <strong>Location</strong>
+                            <p>India</p>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="service-card">
-                    <div class="service-icon">🚀</div>
-                    <h3>CI/CD Automation</h3>
+                <div class="contact-card">
+                    <h3>Ready to Get Started?</h3>
                     <p>
-                        Streamline software delivery through
-                        automated build and deployment pipelines.
+                        Reach out to us directly. Our team would
+                        love to hear about your next project.
                     </p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about section-padding" id="about">
-        <div class="container about-content">
-
-            <div class="about-visual">
-                <div class="about-box">
-                    <div class="about-symbol">⚙️</div>
-                    <h3>Automation First</h3>
-                    <p>Continuous Integration & Deployment</p>
+                    <a href="mailto:info@innovatesolutions.com"
+                       class="btn btn-primary contact-btn">
+                        Send Us an Email →
+                    </a>
+                    <span class="contact-note">
+                        Let's turn your vision into reality.
+                    </span>
                 </div>
             </div>
+        </section>
 
-            <div class="about-text">
-                <p class="tagline">ABOUT OUR APPROACH</p>
-                <h2>Modern Development Meets Automation</h2>
-
-                <p>
-                    DevOps brings development and operations together
-                    to improve collaboration, reliability and delivery
-                    speed.
-                </p>
-
-                <p>
-                    By combining Docker, Jenkins and cloud technologies,
-                    applications can be built, packaged and deployed
-                    through repeatable automated workflows.
-                </p>
-
-                <a href="#contact" class="primary-button">
-                    Contact Us
-                </a>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Workflow Section -->
-    <section class="workflow section-padding">
-        <div class="container">
-
-            <div class="section-heading">
-                <p class="tagline">OUR WORKFLOW</p>
-                <h2>From Code to Deployment</h2>
-            </div>
-
-            <div class="workflow-grid">
-
-                <div class="workflow-item">
-                    <span>01</span>
-                    <h3>Code</h3>
-                    <p>Push source code to GitHub.</p>
-                </div>
-
-                <div class="workflow-item">
-                    <span>02</span>
-                    <h3>Build</h3>
-                    <p>Build the Docker image using Jenkins.</p>
-                </div>
-
-                <div class="workflow-item">
-                    <span>03</span>
-                    <h3>Push</h3>
-                    <p>Upload the image to Docker Hub.</p>
-                </div>
-
-                <div class="workflow-item">
-                    <span>04</span>
-                    <h3>Deploy</h3>
-                    <p>Deploy the container on the deployment server.</p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact section-padding" id="contact">
-        <div class="container contact-content">
-
-            <p class="tagline">LET'S BUILD SOMETHING GREAT</p>
-
-            <h2>Ready to Automate Your Deployment?</h2>
-
-            <p>
-                Start building, deploying and scaling applications
-                with modern DevOps technologies.
-            </p>
-
-            <a href="mailto:info@example.com" class="primary-button">
-                Contact Us
-            </a>
-
-        </div>
-    </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="footer">
         <div class="container footer-content">
-            <p>© 2026 DevOps. All Rights Reserved.</p>
-            <p>Built with HTML, CSS, Docker and Jenkins.</p>
+            <div>
+                <a href="#home" class="logo footer-logo">
+                    Innovate<span>Solutions.</span>
+                </a>
+                <p>
+                    Innovative ideas. Reliable solutions.
+                    Better business outcomes.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© 2026 Innovate Solutions. All Rights Reserved.</p>
+            <p>Designed for Business Excellence.</p>
         </div>
     </footer>
 
