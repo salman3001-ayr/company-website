@@ -8,11 +8,11 @@ pipeline {
 
     environment {
 
-        DOCKERHUB_USERNAME = 'YOUR_DOCKERHUB_USERNAME'
+        DOCKERHUB_USERNAME = 'salman3001'
         DOCKERHUB_REPOSITORY = 'nexora-website'
         DOCKERHUB_CREDENTIAL_ID = 'dockerhub-credentials'
 
-        GITHUB_REPOSITORY_URL = 'https://github.com/YOUR_GITHUB_USERNAME/company-website.git'
+        GITHUB_REPOSITORY_URL = 'https://github.com/salman3001-ayr/company-website.git'
 
         IMAGE_NAME = "${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}"
         CONTAINER_NAME = 'nexora-website'
